@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Virtual Interview Platform</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <h1>Virtual Interview Platform</h1>
+    <nav>
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('interview')">Interview</button>
+        <button onclick="showSection('schedule')">Schedule</button>
+        <button onclick="showSection('report')">Report</button>
+        <button onclick="showSection('admin')">Admin Panel</button>
+        <select id="roleSelect" onchange="switchRole(this.value)">
+            <option value="candidate">Candidate</option>
+            <option value="admin">Admin</option>
+        </select>
+    </nav>
+</header>
+
+<section id="home">
+    <div class="card">
+        <h2>Welcome!</h2>
+        <p>Prepare for interviews with AI evaluation.</p>
+    </div>
+</section>
+
+<section id="interview" style="display:none;">
+    <div class="card">
+        <h2>Interview Questions</h2>
+        <ol id="questionsList"></ol>
+        <video id="video" width="320" height="240" autoplay></video>
+        <div>
+            <button id="startBtn">Start Recording</button>
+            <button id="stopBtn" disabled>Stop Recording</button>
+        </div>
+        <textarea id="answers" placeholder="Write your answers here..." rows="5"></textarea>
+        <button id="submitTextBtn">Submit Answers</button>
+    </div>
+</section>
+
+<section id="schedule" style="display:none;">
+    <div class="card">
+        <h2>Schedule Interview</h2>
+        <form id="scheduleForm">
+            <input type="text" name="interviewer_id" placeholder="Interviewer ID" required>
+            <input type="date" name="date" required>
+            <input type="time" name="time" required>
+            <button type="submit">Book Slot</button>
+        </form>
+    </div>
+</section>
+
+<section id="report" style="display:none;">
+    <div class="card">
+        <h2>AI Evaluation Report</h2>
+        <div id="reportContent">
+            <p>Submit an interview to view the AI evaluation here.</p>
+        </div>
+    </div>
+</section>
+
+<section id="admin" style="display:none;">
+  <div class="card">
+    <h2>Admin Panel</h2>
+    <button onclick="loadAdminData()">Load All Data</button>
+
+    <h3>Users</h3>
+    <table id="usersTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Interviews</h3>
+    <table id="interviewsTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User ID</th>
+          <th>Answers</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h3>Schedules</h3>
+    <table id="schedulesTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Candidate ID</th>
+          <th>Interviewer ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
